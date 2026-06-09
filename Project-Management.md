@@ -10,8 +10,9 @@ Both students conducted an initial review of the publically available data. The 
 
 The process described so far can be summarised by an iterative Double Diamond method for collaboration. On a repeated basis, students distributed workloads and then came together to share their findings and results. At each point of reunion, feedback was exchanged and improvements were pursued over the next phase. 
 
-<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/fe75f145-f922-426e-a863-df72e9e33580" />
-
+<p align="center">
+  <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/fe75f145-f922-426e-a863-df72e9e33580" />
+</p>
 Source: https://www.bitesizelearning.co.uk/resources/double-diamond-design-process-explained
 
 
