@@ -10,6 +10,6 @@ Both students conducted an initial review of the publically available data. The 
 
 The process described so far can be summarised by an iterative Double Diamond method for collaboration. On a repeated basis, students distributed workloads and then came together to share their findings and results. At each point of reunion, feedback was exchanged and improvements were pursued over the next phase. 
 
-<img width="2500" height="1406" alt="image" src="https://github.com/user-attachments/assets/fe75f145-f922-426e-a863-df72e9e33580" />
+<img width="2500" height="500" alt="image" src="https://github.com/user-attachments/assets/fe75f145-f922-426e-a863-df72e9e33580" />
 
 
