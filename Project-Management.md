@@ -13,7 +13,10 @@ The process described so far can be summarised by an iterative Double Diamond me
 <p align="center">
   <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/fe75f145-f922-426e-a863-df72e9e33580" />
 </p>
+
 Source: https://www.bitesizelearning.co.uk/resources/double-diamond-design-process-explained
+
+
 
 
 
