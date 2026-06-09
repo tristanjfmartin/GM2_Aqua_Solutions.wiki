@@ -1,7 +1,3 @@
-A statement about project management, explaining the teamwork strategy. This should reflect
-on what worked and what didn’t work, drawing constructive recommendations where possible.
-This should also be ~500 words, included in the webpage, git repo or GitHub wiki. 
-
 Collaboration, trust, and leadership were key to each iterative development in this project's analysis and output. While responses were divided in the interest of time and efficiency, key decisions were often discussed in a back and forth manner, each student seeking to provide new perspectives on the matter. Our willingness and embrace of constructive feedback was key to the progress made on the Aqua Solutions project as it led to constrained critical thinking and the generation of new ideas when challenges emerged. The students spent roughly 80% of the time working on 
 
 During the early phase of the project, both students engaged in a lot of reading. While Aidan focused on XGBoost and ML algorithm research in water quality prediction, Tristan focused on healthcare and digital applications in Zimbabwe. Each student then shared the key learnings from their investigations and provided the other with recommended excerpts. These early literature reviews provided paths for each student to explore further as the project evolved and dictated the domains of their leadership over the course of the four weeks. 
@@ -16,7 +12,7 @@ The process described so far can be summarised by an iterative Double Diamond me
 
 Source: https://www.bitesizelearning.co.uk/resources/double-diamond-design-process-explained
 
-
+Challenges arose when one student identified issues they wanted to address in the other's domain of work. While this was often managed through the GitHub repository, it sometimes required one student to walk the other through the setup requirements for a certain script (e.g. libraries to import) or the software websites involved. We had to set up Railway and Twilio accounts and configure settings so that both students could access the work they included. Navigating divergent GitHub paths was also painful, but was ultimately resolveable. Ultimately, as the students favored working together in-person, the key challenge was navigating engagements with the other IIA project to find times for focused collaboration. This was made possible through flexibility and the occasional sacrifice. However, the issue of time allocation was rendered more difficult by the the fact that the Aqua Solutions project was new to the GM2 collaboration. Due to the large pivot devised by the students, their initial schedule for progress and tasks was disrupted, requiring dynamic adjustment to the evolving problem scope.  
 
 
 
