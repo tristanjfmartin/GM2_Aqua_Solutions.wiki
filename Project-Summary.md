@@ -1,1 +1,1 @@
-I dont understand what a Wiki is
+Allen Chafa's original product, which won him the Africa Prize at the Royal Academy of Engineering, comprised a sensor-based system which implemented chlorine dosing and notified local civilians when a purification intervention was required. While the prototype worked very well in lab conditions, Mr.Chafa was unsatisfied with the sensor lifetimes and the performance of the fuzzy logic algorithm when deployed in its first trial.  
