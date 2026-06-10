@@ -5,6 +5,9 @@ Over the course of the four weeks, Aidan and I grew into excellent collaborators
 
 ## Technical Description: 
 ### 1st Demo: 
+<img width="676" height="330" alt="image" src="https://github.com/user-attachments/assets/4158ff1c-a6cd-4e46-bff4-1bfdf820b0dd" />
+<img width="880" height="313" alt="image" src="https://github.com/user-attachments/assets/eec7f260-233c-484d-99c0-6f78ea510210" />
+
 The first webpage (presented during the second in-class presentation) was designed using HTML. 
 - **Templates:** Structural components of the webpages (e.g. the band at the top of the page) are under [App/backend/templates/_base.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/_base.html). This also includes text at the top of the page stating that the translated text (into Shona or Ndebele) is not verified and a disclaimer that this service does not detect cholera, but infers it from a series of measurements. Under [App/backend/templates/login.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/login.html), you can find the login flow. The user is sent to their ROLE_HOME based on the login used (e.g. official.jones is sent to the government dashboard). 
 - **Authorization:** Usernames and passwords for the 1st demo are written in [App/backend/app.py](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/app.py). These are not meant to be used upon actual product deployment. 
@@ -12,8 +15,14 @@ The first webpage (presented during the second in-class presentation) was design
 - **Medical Portal:** Under [App/backend/templates/medical_report.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/medical_report.html), the code for the medical side of the webpage is presented. There is a "File a Report" tab which, when filled out, triggers label generation. The labeled dataset is then a part of the report seen on the government dashbaord. There is also a map of Harare with existing boreholes and a history of submitted reports. These lie under [App/backend/templates/medical_history.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/medical_history.html). Each dot represents a borehole with opacity/size weighted by the number of reports at that location. 
 - **Reporting**: Both [App/backend/templates/dahsboard_report_detail.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/dashboard_report_detail.html) and [App/backend/templates/medical_report_detail.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/medical_report_detail.html) generate labelled-readings.csv. This is how the datasets for training an XGBoost model can be compiled. 
 - **Language:** [App/backend/language.py](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/language.py) is the Python script for the language translation between English, Shona, and Ndbele. [App/backend/templates/_lang_picker.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/_lang_picker.html) provides the language selection option on the actual webpage. 
+- Map: The medical dashboard features a map of previous reports, built using OpenStreetMap tiles. This requires an internet connection and would thus fail on it own in certain remote areas. Within the city of Harare, our primary focus, internet connection is relatively reliable. 
 
-## Documentation Overview: 
+### DHIS2 Webpage
+<img width="390" height="209" alt="image" src="https://github.com/user-attachments/assets/6951d354-ad40-4237-b28b-4bf53c5c5284" />
+
+<img width="526" height="204" alt="image" src="https://github.com/user-attachments/assets/ba2532a8-0a59-43ed-acf8-705e2a3d5392" />
+<img width="526" height="212" alt="image" src="https://github.com/user-attachments/assets/a9dbdf0b-e96f-472a-80e9-17c227d891ef" />
+
 
 ## Next Steps: 
 - **Consolidation:** While much of the design's functionality was transferred to the DHIS2 prototype from the Railway-hosted webpage, not all of it was. Additionally, some of Aidan's work which came later (e.g. the labelling logic) was also included in the DHIS2 version, but not the previous demo. As such, depending on whether you want to build your own website or use the DHIS2 infrastructure (which I recommend due to its proven compatibility with Zimbabwe's digital healthcare system), you must consolidate some of these discrepancies before moving on to the next steps. 
