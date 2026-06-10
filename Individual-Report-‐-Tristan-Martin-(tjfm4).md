@@ -5,7 +5,7 @@ Over the course of the four weeks, Aidan and I grew into excellent collaborators
 
 ## Technical Description: 
 ### 1st Demo: 
-<img width="676" height="330" alt="image" src="https://github.com/user-attachments/assets/4158ff1c-a6cd-4e46-bff4-1bfdf820b0dd" />
+<img width="880" height="380" alt="image" src="https://github.com/user-attachments/assets/4158ff1c-a6cd-4e46-bff4-1bfdf820b0dd" />
 <img width="880" height="313" alt="image" src="https://github.com/user-attachments/assets/eec7f260-233c-484d-99c0-6f78ea510210" />
 
 The first webpage (presented during the second in-class presentation) was designed using HTML. 
