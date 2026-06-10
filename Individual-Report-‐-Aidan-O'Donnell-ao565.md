@@ -33,3 +33,7 @@ A 7-day rolling window was chosen to capture illness reports that could be plaus
 * The logic requires implementation in Python and validated on a small lab-verified dataset before the project is scaled.
 * Threshold values should be modified by analysing whether the model over- or under-predicts contamination. Potentially a continuous output may want to be explored and compared to the discrete binning method currently suggested.
 * Work may want to be done into exploring symptom-illness relationships, weighting particular symptoms higher if they have a stronger relationship to water-borne diseases.
+
+## Conclusion
+
+The core system architecture had been designed and much of the groundwork has been laid. The next steps for Allen Chafa's team would be to build a sensor node capable of collecting the data we have recommended and integrate the ML model and labelling logic. A field trial would follow to collect and analyse real data and, combined with user feedback, this would inform many of the next steps discussed.
