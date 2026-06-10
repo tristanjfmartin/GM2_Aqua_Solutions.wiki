@@ -24,9 +24,9 @@ While conducting further research on the use of digital tools for healthcare in 
 <img width="390" height="209" alt="image" src="https://github.com/user-attachments/assets/6951d354-ad40-4237-b28b-4bf53c5c5284" />
 
 **Goverment Dashboard:**
-<img width="526" height="204" alt="image" src="https://github.com/user-attachments/assets/ba2532a8-0a59-43ed-acf8-705e2a3d5392" />
+<img width="880" height="326" alt="image" src="https://github.com/user-attachments/assets/ba2532a8-0a59-43ed-acf8-705e2a3d5392" />
 **Medical Dashboard:**
-<img width="526" height="212" alt="image" src="https://github.com/user-attachments/assets/a9dbdf0b-e96f-472a-80e9-17c227d891ef" />
+<img width="880" height="338" alt="image" src="https://github.com/user-attachments/assets/a9dbdf0b-e96f-472a-80e9-17c227d891ef" />
 
 The DHIS2 webpage I generated consists of two primary parts: (1) the DHIS2 server and the code representing the configuration decisions I made and (2) a Python dataset pipeline that simulates sensor data, calls the labelling logic, and returns .csv files containing ready-to-go datasets. While not necessary as the DHIS2 interface is fairly straightforward, it may be good for future users to take a course on navigating and setting up the DHIS2 webpage as the relationships between various Apps and the data they map can be quite intricate. 
 
