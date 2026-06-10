@@ -9,7 +9,8 @@ My early technical contributions involved running and analysing XGBoost training
 
 In this report, I will evaluate each of the deliverables I have led and discuss how the work that I think should follow. The github is well documented with the README.md file explaining the break down and each folder and subfolder having its own markdown file to explain what work the file contains, so navigation should not be challenging.
 
-## XGBoost Demo - [XGBoost notebook](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/ML/Compressed%20Bootstrap/Compressed%20Boostrap%20Code.ipynb)
+## XGBoost Demo
+[XGBoost notebook](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/ML/Compressed%20Bootstrap/Compressed%20Boostrap%20Code.ipynb)
 [Compressed C model](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/ML/Compressed%20Bootstrap/water_quality_edge.c)
 
 ### Description
@@ -22,7 +23,8 @@ Classifier carries out near perfect classification on the synthetic test set. Th
 Retrain on field data and evaluate performance as these come in. Deploy to a real sensor node and ensure it runs smoothly. Optimise model size, tree number and depth, and learning rate to find the optimum classification while remaining within the memory constraints of a suitable microcontroller.
 
 ## Labelling logic
-### Description - algorithm devised
-### Success
+[Labelling Logic](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/Labelling/Labelling%20Logic.md)
+### Design + Justification
+A 7-day roll
 ### Next Steps
 
