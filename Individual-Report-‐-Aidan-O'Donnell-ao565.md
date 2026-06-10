@@ -20,7 +20,10 @@ XGBoost classifier trained on 500 synthetic sensor readings with 5 features (pH,
 Classifier carries out near perfect classification on the synthetic test set. This is to be expected as XGBoost is capable of working out non-linear threshold rules, importantly in contrast to other methods, such as logistic regression. The evaluation metrics support interpretability for non-technical users and validate our choice of the ML model. The C export was successful via m2cgen but this final step proved particularly difficult due to version incompatibilities, a problem frequently faced with fast developing coding spaces. Attempts with micromlgen, emlearn and treelite all failed.
 
 ### Next Steps
-Retrain on field data and evaluate performance as these come in. Deploy to a real sensor node and ensure it runs smoothly. Optimise model size, tree number and depth, and learning rate to find the optimum classification while remaining within the memory constraints of a suitable microcontroller.
+* Retrain on field data and evaluate performance as these come in. 
+* Deploy to a real sensor node and ensure it runs smoothly. 
+* Optimise model size, tree number and depth, and learning rate to find the optimum classification while remaining within the memory constraints of a suitable microcontroller.
+* Add more features including time stamps, weather and seasonal variation. Some of our early XGBoost analysis indicated that more features makes a meaningful contribution to Model success.
 
 ## Labelling logic
 [Labelling Logic](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/Labelling/Labelling%20Logic.md)
