@@ -5,9 +5,9 @@ Over the course of the four weeks, Aidan and I grew into excellent collaborators
 
 ## Technical Description: 
 ### 1st Demo: 
-**Government Dashboard**
+**Government Dashboard:**
 <img width="880" height="380" alt="image" src="https://github.com/user-attachments/assets/4158ff1c-a6cd-4e46-bff4-1bfdf820b0dd" />
-**Medical Dashboard**
+**Medical Dashboard:**
 <img width="880" height="313" alt="image" src="https://github.com/user-attachments/assets/eec7f260-233c-484d-99c0-6f78ea510210" />
 
 The first webpage (presented during the second in-class presentation) was designed using HTML. 
@@ -17,17 +17,39 @@ The first webpage (presented during the second in-class presentation) was design
 - **Medical Portal:** Under [App/backend/templates/medical_report.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/medical_report.html), the code for the medical side of the webpage is presented. There is a "File a Report" tab which, when filled out, triggers label generation. The labeled dataset is then a part of the report seen on the government dashbaord. There is also a map of Harare with existing boreholes and a history of submitted reports. These lie under [App/backend/templates/medical_history.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/medical_history.html). Each dot represents a borehole with opacity/size weighted by the number of reports at that location. 
 - **Reporting**: Both [App/backend/templates/dahsboard_report_detail.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/dashboard_report_detail.html) and [App/backend/templates/medical_report_detail.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/medical_report_detail.html) generate labelled-readings.csv. This is how the datasets for training an XGBoost model can be compiled. 
 - **Language:** [App/backend/language.py](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/language.py) is the Python script for the language translation between English, Shona, and Ndbele. [App/backend/templates/_lang_picker.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/_lang_picker.html) provides the language selection option on the actual webpage. 
-- Map: The medical dashboard features a map of previous reports, built using OpenStreetMap tiles. This requires an internet connection and would thus fail on it own in certain remote areas. Within the city of Harare, our primary focus, internet connection is relatively reliable. 
+- **Map:** The medical dashboard features a map of previous reports, built using OpenStreetMap tiles. This requires an internet connection and would thus fail on it own in certain remote areas. Within the city of Harare, our primary focus, internet connection is relatively reliable. 
 
 ### DHIS2 Webpage
+While conducting further research on the use of digital tools for healthcare in Zimbabwe, I discovered the DHIS2 open-source software developed by Microsoft. With many case studies documented across Africa (and particularly one related to COVID-19 in Zimbabwe), it became evident that this tool was nearly-perfectly suited to our design specification. Microsoft provides a series of "Apps" in DHIS2 that can be used to configure a webpage in order to manage data. Particularly, I used the "Maintenance", "Map", "Data Visualisation", and "User" apps to put together the dashboard. Below, the global map depicts the locations of documented case studies for DHIS2 software. 
 <img width="390" height="209" alt="image" src="https://github.com/user-attachments/assets/6951d354-ad40-4237-b28b-4bf53c5c5284" />
 
+**Goverment Dashboard:**
 <img width="526" height="204" alt="image" src="https://github.com/user-attachments/assets/ba2532a8-0a59-43ed-acf8-705e2a3d5392" />
+**Medical Dashboard:**
 <img width="526" height="212" alt="image" src="https://github.com/user-attachments/assets/a9dbdf0b-e96f-472a-80e9-17c227d891ef" />
 
+The DHIS2 webpage I generated consists of two primary parts: (1) the DHIS2 server and the code representing the configuration decisions I made and (2) a Python dataset pipeline that simulates sensor data, calls the labelling logic, and returns .csv files containing ready-to-go datasets. While not necessary as the DHIS2 interface is fairly straightforward, it may be good for future users to take a course on navigating and setting up the DHIS2 webpage as the relationships between various Apps and the data they map can be quite intricate. 
+
+In order to set up the DHIS2 demo on your own computer, follow these steps. Docker needs to be open on your computer for step 2 to work. 
+1. Get the repo. In your terminal, run the following: 
+
+git clone git@github.com:tristanjfmartin/GM2_Aqua_Solutions.git
+cd GM2_Aqua_Solutions/App/dhis2
+
+2. Start DHIS2. 
+
+docker compose up -d
+
+3. The demo may take a minute to load so be patient before troubleshooting. 
+4. Pull up the demo. Go to http://localhost:8080. Use the login admin, district. 
+
+**Notes:**
+- **Access:** The admin login is admin, district. Not every user has the ability to edit and change the page, but the admin user allows this to occur. To access the demo, the user must run the "Docker" application.
+- **UI:** Changes to the data variables, pipeline, and visualisations were done directly on the DHIS2 dashboard, which then converts these changes to JSON files in the repository. [App/dhis2/metadata/program_illness.json](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/metadata/program_illness.json) contains the "Community Illness Reports" event program. This is essentially the medical form, containing "Case Count", "Onset Date", and 18 symptoms set as boolean checkboxes. [App/dhis2/metadata/program_water.json](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/metadata/program_water.json) includes the "Water Quality Summary" event program. Unfortunately, I was unable to figure out how to get fake sensor data to appear in the DHIS2 dashboard. This may require a new backend system. [App/dhis2/metadata/users_roles.json](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/metadata/users_roles.json) defines the VHW user role, giving them access to the medical report form for the clinic/borehole/region they are assigned to. [App/dhis2/metadata/org_units.json](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/metadata/org_units.json) includes the organisation units. These are the regional levels going from Zimbabwe as a whole all the way down to neighborhoods in Harare. 
+- Dataset Pipeline: The dataset generation and output pipeline is defined using Python files. [App/dhis2/etl/reports.py](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/etl/reports.py) contains a fetch_report_events() function which pulls events (i.e. medical reports) from the DHIS2 API. report_event_to_row() converts the data for each event to a row, deriving the station name from the organisation unit code, and setting each boolean symptom checkbox to a 0 or 1. [App/dhis2/etl/simulate.py](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/etl/simulate.py) renders synthetic data four our sensor array and rainfall. [App/dhis2/etl/build.py](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/etl/build.py) puts together the .csv medical report concatenation, one for each row. It also sets up the water quality measurement dataset, flagging each as safe or unsafe. 
 
 ## Next Steps: 
-- **Consolidation:** While much of the design's functionality was transferred to the DHIS2 prototype from the Railway-hosted webpage, not all of it was. Additionally, some of Aidan's work which came later (e.g. the labelling logic) was also included in the DHIS2 version, but not the previous demo. As such, depending on whether you want to build your own website or use the DHIS2 infrastructure (which I recommend due to its proven compatibility with Zimbabwe's digital healthcare system), you must consolidate some of these discrepancies before moving on to the next steps. 
+- **Consolidation:** While much of the design's functionality was transferred to the DHIS2 prototype from the Railway-hosted webpage, not all of it was. Additionally, some of Aidan's work which came later (e.g. the labelling logic) was also included in the DHIS2 version, but not the previous demo. Another really important issue is that the water quality measurements cannot be directly reported in the DHIS2 webpage, and would need to be stored elsewhere and then paired with the health data for labelling. As such, depending on whether you want to build your own website or use the DHIS2 infrastructure (which I recommend due to its proven compatibility with Zimbabwe's digital healthcare system), you must consolidate some of these discrepancies before moving on to the next steps. 
 - **Microcontroller:** I think the next big step would be to collaborate with Mr.Chafa in order to develop a new version of his microcontroller. We had proposed some sensor changes which need to be implemented. A mechanics or electrical-focused team could work on this. One area to focus on would be the protection of the sensors from excess exposure to the water as this leads to drift and degradation in sensor performance. 
 - **Cleaning:** On the software side, you may also want to consider how to clean the datasets. Can we pre-label the data where we notice sensor drift? The goal is for these datasets to be additive and for them to be easily trained on without much data engineering required. This will hopefully reduce the barrier to access and open up this opportunity to a variety of entrepreneurial minds. 
 - **SMS:** While the SMS functionality worked well on the website we designed, I struggled to get it to work for the DHIS2 webpage. This would be an important next step too. 
