@@ -10,13 +10,16 @@ My early technical contributions involved running and analysing XGBoost training
 In this report, I will evaluate each of the deliverables I have led and discuss how the work that I think should follow. The github is well documented with the README.md file explaining the break down and each folder and subfolder having its own markdown file to explain what work the file contains, so navigation should not be challenging.
 
 ## XGBoost Demo - [XGBoost notebook](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/ML/Compressed%20Bootstrap/Compressed%20Boostrap%20Code.ipynb)
+[Compressed C model](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/ML/Compressed%20Bootstrap/water_quality_edge.c)
 
-### Description
-### Success
-### Next Steps
+### Description - XGBoost classifier trained on 500 synthetic sensor readings with 5 features (pH, turbidity, chlorine residual, UV, ORP), labelled using threshold rules as risk/safe with confidences reflecting label certainty. It currently runs 100 trees, with a max depth of 3 and a learning rate of 0.3. It is designed to retrain on substitution of field data in a pandas dataframe form which has been labelled using the labelling algorithm discussed below. Code to create evaluation metrics, including a confusion matrix, ROC/AUC and SHAP feature importance, was added and a C export of the model was carried out.
+
+### Success - Classifier carries out near perfect classification on the synthetic test set. This is to be expected as XGBoost is capable of working out non-linear threshold rules, importantly in contrast to other methods, such as logistic regression. The evaluation metrics support interpretability for non-technical users and validate our choice of the ML model. The C export was successful via m2cgen but this final step proved particularly difficult due to version incompatibilities, a problem frequently faced with fast developing coding spaces. Attempts with micromlgen, emlearn and treelite all failed.
+
+### Next Steps - Retrain on field data and evaluate performance as these come in. Deploy to a real sensor node and ensure it runs smoothly. Optimise model size, tree number and depth, and learning rate to find the optimum classification while remaining within the memory constraints of a suitable microcontroller.
 
 ## Labelling logic
-### Description
+### Description - algorithm devised
 ### Success
 ### Next Steps
 
