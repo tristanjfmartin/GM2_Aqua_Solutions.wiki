@@ -9,7 +9,7 @@ My early technical contributions involved running and analysing XGBoost training
 
 In this report, I will evaluate each of the deliverables I have led and discuss how the work that I think should follow. The github is well documented with the README.md file explaining the break down and each folder and subfolder having its own markdown file to explain what work the file contains, so navigation should not be challenging.
 
-## XGBoost Demo - https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/ML/Compressed%20Bootstrap/Compressed%20Boostrap%20Code.ipynb
+## XGBoost Demo - [XGBoost notebook](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/ML/Compressed%20Bootstrap/Compressed%20Boostrap%20Code.ipynb)
 
 ### Description
 ### Success
