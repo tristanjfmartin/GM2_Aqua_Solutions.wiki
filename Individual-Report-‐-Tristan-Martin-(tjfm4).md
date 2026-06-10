@@ -21,7 +21,7 @@ The first webpage (presented during the second in-class presentation) was design
 
 ### DHIS2 Webpage
 While conducting further research on the use of digital tools for healthcare in Zimbabwe, I discovered the DHIS2 open-source software developed by Microsoft. With many case studies documented across Africa (and particularly one related to COVID-19 in Zimbabwe), it became evident that this tool was nearly-perfectly suited to our design specification. Microsoft provides a series of "Apps" in DHIS2 that can be used to configure a webpage in order to manage data. Particularly, I used the "Maintenance", "Map", "Data Visualisation", and "User" apps to put together the dashboard. Below, the global map depicts the locations of documented case studies for DHIS2 software. 
-<img width="390" height="209" alt="image" src="https://github.com/user-attachments/assets/6951d354-ad40-4237-b28b-4bf53c5c5284" />
+<img width="880" height="450" alt="image" src="https://github.com/user-attachments/assets/6951d354-ad40-4237-b28b-4bf53c5c5284" />
 
 **Goverment Dashboard:**
 <img width="880" height="326" alt="image" src="https://github.com/user-attachments/assets/ba2532a8-0a59-43ed-acf8-705e2a3d5392" />
