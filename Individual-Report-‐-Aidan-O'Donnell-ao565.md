@@ -19,13 +19,15 @@ In this report, I will evaluate each of the deliverables I have led and discuss 
 XGBoost classifier trained on 500 synthetic sensor readings with 5 features (pH, turbidity, chlorine residual, UV, ORP), labelled using threshold rules as risk/safe with confidences reflecting label certainty. It currently runs 100 trees, with a max depth of 3 and a learning rate of 0.3. It is designed to retrain on substitution of field data in a pandas dataframe form which has been labelled using the labelling algorithm discussed below. Code to create evaluation metrics, including a confusion matrix, ROC/AUC and SHAP feature importance, was added and a C export of the model was carried out.
 
 ### Results
-Classifier carries out near perfect classification on the synthetic test set. This is to be expected as XGBoost is capable of working out non-linear threshold rules and does not completely reflect its ability to cope with real data. However, other methods, such as logistic regression, do not have this capability and so perform poorly on even simple threshold rules. The evaluation metrics support interpretability for non-technical users and validate our choice of the ML model. The C export was successful via m2cgen but this final step proved particularly difficult due to version incompatibilities, a problem frequently faced with fast developing coding spaces. Attempts with micromlgen, emlearn and treelite all failed.
+Classifier carries out near perfect classification on the synthetic test set. This is to be expected as XGBoost is capable of working out non-linear threshold rules and does not completely reflect its ability to cope with real data. However, other methods, such as logistic regression, do not have this capability and so perform poorly on even simple threshold rules. The evaluation metrics support interpretability for non-technical users, with a brief explanation of what they mean included in the notebook, and validate our choice of the ML model. Below the confusion matrix and SHAP feature analysis are shown. 
 
-[Confusion Matrix](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/Confusion.png)
+![Confusion Matrix](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/Confusion.png)
 
-[SHAP Feature Analysis](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/SHAP.png)
+![SHAP Feature Analysis](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/SHAP.png)
 
-[C tree](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/C%20tree.png)
+The C export was successful via m2cgen but this final step proved particularly difficult due to version incompatibilities, a problem frequently faced with fast developing coding spaces. Attempts with micromlgen, emlearn and treelite all failed. Below is one tree (of 100), it can be easily followed through a simple if/else structure:
+
+![C tree](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/C%20tree.png)
 
 ### Next Steps
 * Retrain on field data and evaluate performance. 
