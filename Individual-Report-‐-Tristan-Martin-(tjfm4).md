@@ -17,7 +17,7 @@ Our sensor node takes continuous measurements at regular intervals. The exact in
 ---
 
 ## Brief Dataset Evaluation: 
-
+While Aidan led the dataset evaluation, I was responsible for identifying datasets for training. I also conducted a review of his initial findings, discovering that the use of seasonal/weather indicators (e.g. the date) proved to be a useful indicator for contamination. While the data was clearly flawed, Aidan later showed that the XGBoost algorithm outperformed other ML algorithms. We hypothesised that with an adequate dataset, the algorithm could prove to be a robust predictor of water quality. 
 
 ## 1st Demo: 
 **Government Dashboard:**
