@@ -44,6 +44,7 @@ In order to set up the DHIS2 demo on your own computer, follow these steps. Dock
 1. Get the repo. In your terminal, run the following: 
 
 git clone git@github.com:tristanjfmartin/GM2_Aqua_Solutions.git
+
 cd GM2_Aqua_Solutions/App/dhis2
 
 2. Start DHIS2. 
