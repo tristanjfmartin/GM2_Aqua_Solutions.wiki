@@ -16,6 +16,9 @@ In this report, I will evaluate each of the deliverables I have led and discuss 
 [Compressed C model](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/ML/Compressed%20Bootstrap/water_quality_edge.c)
 
 ### Description
+
+<img width="664" height="620" alt="image" src="https://github.com/user-attachments/assets/e7193cd4-152d-4921-a0c4-442cf9c7d0f8" />
+
 XGBoost classifier trained on 500 synthetic sensor readings with 5 features (pH, turbidity, chlorine residual, UV, ORP), labelled using threshold rules as risk/safe with confidences reflecting label certainty. It currently runs 100 trees, with a max depth of 3 and a learning rate of 0.3. It is designed to retrain on substitution of field data in a pandas dataframe form which has been labelled using the labelling algorithm discussed below. Code to create evaluation metrics, including a confusion matrix, ROC/AUC and SHAP feature importance, was added and a C export of the model was carried out.
 
 ### Results
