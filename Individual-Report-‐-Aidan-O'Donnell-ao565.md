@@ -21,6 +21,12 @@ XGBoost classifier trained on 500 synthetic sensor readings with 5 features (pH,
 ### Results
 Classifier carries out near perfect classification on the synthetic test set. This is to be expected as XGBoost is capable of working out non-linear threshold rules and does not completely reflect its ability to cope with real data. However, other methods, such as logistic regression, do not have this capability and so perform poorly on even simple threshold rules. The evaluation metrics support interpretability for non-technical users and validate our choice of the ML model. The C export was successful via m2cgen but this final step proved particularly difficult due to version incompatibilities, a problem frequently faced with fast developing coding spaces. Attempts with micromlgen, emlearn and treelite all failed.
 
+[Confusion Matrix](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/Confusion.png)
+
+[SHAP Feature Analysis](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/SHAP.png)
+
+[C tree](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/C%20tree.png)
+
 ### Next Steps
 * Retrain on field data and evaluate performance. 
 * Deploy to a real sensor node and ensure it runs smoothly. 
