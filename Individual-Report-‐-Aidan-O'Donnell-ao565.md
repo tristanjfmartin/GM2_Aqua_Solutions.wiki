@@ -5,7 +5,7 @@
 
 In week 1 we were faced with an expansive research domain; the ambition to provide safe water for all is not new, and has been approached from many angles. Our initial focus was to try and break the problem down and identify where existing approaches fell short. This was done jointly through much reading and many meetings and discussions, and produced an outline for our project which was iterated on throughout. We split the work into two subdomains, the data processing and the data collection. I led the former, though much was done through close collaboration. Together, these two subdomains form the core of our system architecture that is designed to be paired with a sensor node, such as that developed by Allen Chafa, for field deployment.
 
-![System Architecture](www/System Architecture.png)
+![System Architecture](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/System%20Architecture.png)
 
 My early technical contributions involved running and analysing XGBoost training on the data we had pulled from the internet. This informed much of our later plan, as we realised that there was a big absence of high quality data designed for this use. Throughout the rest of the project I worked to design a labelling algorithm that converts community illness reports into risk scores, enabling ML methods to be trained on incoming signal data. Then I coded an XGBoost model that was ready to run on future data that follows this labelling logic, with a synthetic data placeholder. I included evaluation metrics in the code, including SHAP analysis, and exported the model to C via m2cgen for deployment and offline inference.
 
@@ -30,7 +30,7 @@ Classifier carries out near perfect classification on the synthetic test set. Th
 ## Labelling logic
 [Labelling Logic](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/Data/Labelling/Labelling%20Logic.md)
 ### Design
-![Label Logic](www/Label Logic.png)
+![Labelling Logic](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/Label%20Logic.png)
 A 7-day rolling window was chosen to capture illness reports that could be plausibly linked to a contamination event. More recent reports are given a higher weight with a logarithmic decay and summed to provide a risk score. Discrete confidence tiers are used to convert this risk score into a label for the data in the window, chosen for transparency and ease of adjustment as the system matures. Unlabelled periods are treated as unknown, not safe. Full details are explained in the attached markdown file.
 ### Next Steps
 * The logic requires implementation in Python and validated on a small lab-verified dataset before the project is scaled.
