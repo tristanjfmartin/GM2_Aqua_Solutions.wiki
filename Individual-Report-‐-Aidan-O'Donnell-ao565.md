@@ -3,7 +3,7 @@
 
 ## Introduction
 
-In week 1 we were faced with an expansive research domain; the ambition to provide safe water for all is not new, and has been approached from many angles. Our initial focus was to try and break the problem down and identify where existing approaches fell short. This was done jointly through much reading and many meetings and discussions, and produced an outline for our project which was iterated on throughout. We split the work into two subdomains, the data processing and the data collection. I led the former, though much was done through close collaboration. Together, these two subdomains form the core of our system architecture that is designed to be paired with a sensor node, such as that developed by Allen Chafa, for field deployment.
+In week 1 we were faced with an expansive research domain; the ambition to provide safe water for all is not new, and has been approached from many angles. Our initial focus was to try and break the problem down and identify where existing approaches fell short. This was done jointly through much reading and many meetings and discussions, and produced an outline for our project which was iterated on throughout. We split the work into two subdomains, the data processing and the data collection. I led the former, though much was done through close collaboration. Together, these two subdomains form the core of our system architecture, shown below, that is designed to be paired with a sensor node, such as that developed by Allen Chafa, for field deployment.
 
 ![System Architecture](https://raw.githubusercontent.com/tristanjfmartin/GM2_Aqua_Solutions/main/www/System%20Architecture.png)
 
