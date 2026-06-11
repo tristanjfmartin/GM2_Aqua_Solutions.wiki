@@ -16,6 +16,9 @@ Our sensor node takes continuous measurements at regular intervals. The exact in
 
 ---
 
+## Brief Dataset Evaluation: 
+
+
 ## 1st Demo: 
 **Government Dashboard:**
 <img width="880" height="380" alt="image" src="https://github.com/user-attachments/assets/4158ff1c-a6cd-4e46-bff4-1bfdf820b0dd" />
