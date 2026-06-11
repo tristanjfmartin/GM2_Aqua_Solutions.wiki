@@ -8,8 +8,4 @@ Having identified the issue of data quality as a subset of the initial scope of 
 
 We went through two iterations of the data pipeline and its interface, the first designed primarily for feedback, and the second built using the DHIS2 open-source software that we discovered during further research. Our final design comprises the building blocks for an open-source data-collection platform. It uses SMS and medical reports (input through the medical dashboard) to label data, which is output as a labeled .csv to the GitHub. Case counts are monitored on the government dashboard with clear visualisations. We also trained an XGBoost algorithm from end to end and validated the model on synthetic data. 
 
-Demo: https://gm2aquasolutions-production-aff9.up.railway.app/login
-- Government Dashboard Login: official.jones, demo-gov-2026
-- Medical Dashboard Login: dr.smith, demo-medical-2026
-
-Final Interface:
+The details for the demo can be found in Tristan's individual report. 
