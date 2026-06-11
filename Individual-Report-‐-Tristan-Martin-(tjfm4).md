@@ -7,7 +7,7 @@ Over the course of the four weeks, Aidan and I grew into excellent collaborators
 
 ---
 
-## Technical Description: 
+## Overview: 
 While the technical work conducted over the last four weeks is important for the Aqua Solutions project going forward, our work primarily consisted of a feasibility study. We found that it was currently impossible to apply ML techniques to publicly available data in order to control Mr.Chafa's original chlorine dosing system. As such, we pivoted away from this design and chose to explore ways that we might be able to collect appropriate data so that us (or others) could apply modern ML approaches to the issue of water quality in developing countries. Much of our research involved exploring and understanding local infrastructure to ensure that our proposed solution was compatible with the design context. We made decisions between 2G and LoRa, between community and household based approaches, and weighed other tradeoffs through research and consultation with Mr.Chafa. For the time being, the demos created are primarily a way of communicating our ideas, acquiring feedback, and refining our proposal and are not yet fully functional systems. overall, the data collection pipeline we designed can be summarised as follows: 
 
 <img width="880" height="315" alt="Screenshot 2026-06-11 at 9 11 47 AM" src="https://github.com/user-attachments/assets/88940a6f-d43b-4f15-8a32-bb73eabbefb7" />
@@ -16,13 +16,14 @@ Our sensor node takes continuous measurements at regular intervals. The exact in
 
 ---
 
-### 1st Demo: 
+## 1st Demo: 
 **Government Dashboard:**
 <img width="880" height="380" alt="image" src="https://github.com/user-attachments/assets/4158ff1c-a6cd-4e46-bff4-1bfdf820b0dd" />
 **Medical Dashboard:**
 <img width="880" height="313" alt="image" src="https://github.com/user-attachments/assets/eec7f260-233c-484d-99c0-6f78ea510210" />
 
-The first webpage (presented during the second in-class presentation) was designed using HTML. 
+### Documentation and Description
+- The first webpage (presented during the second in-class presentation) was designed using HTML. 
 - **Templates:** Structural components of the webpages (e.g. the band at the top of the page) are under [App/backend/templates/_base.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/_base.html). This also includes text at the top of the page stating that the translated text (into Shona or Ndebele) is not verified and a disclaimer that this service does not detect cholera, but infers it from a series of measurements. Under [App/backend/templates/login.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/login.html), you can find the login flow. The user is sent to their ROLE_HOME based on the login used (e.g. official.jones is sent to the government dashboard). 
 - **Authorization:** Usernames and passwords for the 1st demo are written in [App/backend/app.py](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/app.py). These are not meant to be used upon actual product deployment. 
 - **Government Dashboard:** Under [App/backend/templates/dashboard.html](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/backend/templates/dashboard.html), you will find the structural document for the government dashboard. This includes six sensor columns (pH, turbidity NTU, temperature, chlorine, ORP, UV) and a rainfall value. There is a also a "neighborhood" selector for the stations and an add station button. On the right-hand side of the dashboard lie the medical reports that have been submitted. These can be clicked on to access their details. The page auto-refreshes every 30 seconds. 
@@ -33,7 +34,7 @@ The first webpage (presented during the second in-class presentation) was design
 
 --- 
 
-### DHIS2 Webpage
+## DHIS2 Webpage
 While conducting further research on the use of digital tools for healthcare in Zimbabwe, I discovered the DHIS2 open-source software developed by Microsoft. With many case studies documented across Africa (and particularly one related to COVID-19 in Zimbabwe), it became evident that this tool was nearly-perfectly suited to our design specification. Microsoft provides a series of "Apps" in DHIS2 that can be used to configure a webpage in order to manage data. Particularly, I used the "Maintenance", "Map", "Data Visualisation", and "User" apps to put together the dashboard. Below, the global map depicts the locations of documented case studies for DHIS2 software. 
 <img width="880" height="450" alt="image" src="https://github.com/user-attachments/assets/6951d354-ad40-4237-b28b-4bf53c5c5284" />
 
@@ -42,8 +43,10 @@ While conducting further research on the use of digital tools for healthcare in 
 **Medical Dashboard:**
 <img width="880" height="338" alt="image" src="https://github.com/user-attachments/assets/a9dbdf0b-e96f-472a-80e9-17c227d891ef" />
 
+
 The DHIS2 webpage I generated consists of two primary parts: (1) the DHIS2 server and the code representing the configuration decisions I made and (2) a Python dataset pipeline that simulates sensor data, calls the labelling logic, and returns .csv files containing ready-to-go datasets. While not necessary as the DHIS2 interface is fairly straightforward, it may be good for future users to take a course on navigating and setting up the DHIS2 webpage as the relationships between various Apps and the data they map can be quite intricate. 
 
+### Setup
 In order to set up the DHIS2 demo on your own computer, follow these steps. Docker needs to be open on your computer for step 2 to work. 
 1. Get the repo. In your terminal, run the following: 
 
@@ -58,7 +61,7 @@ docker compose up -d
 3. The demo may take a minute to load so be patient before troubleshooting. 
 4. Pull up the demo. Go to http://localhost:8080. Use the login admin, district. 
 
-**Notes:**
+### Documentation and Description
 - **Access:** The admin login is admin, district. Not every user has the ability to edit and change the page, but the admin user allows this to occur. To access the demo, the user must run the "Docker" application.
 - **UI:** Changes to the data variables, pipeline, and visualisations were done directly on the DHIS2 dashboard, which then converts these changes to JSON files in the repository. [App/dhis2/metadata/program_illness.json](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/metadata/program_illness.json) contains the "Community Illness Reports" event program. This is essentially the medical form, containing "Case Count", "Onset Date", and 18 symptoms set as boolean checkboxes. [App/dhis2/metadata/program_water.json](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/metadata/program_water.json) includes the "Water Quality Summary" event program. Unfortunately, I was unable to figure out how to get fake sensor data to appear in the DHIS2 dashboard. This may require a new backend system. [App/dhis2/metadata/users_roles.json](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/metadata/users_roles.json) defines the VHW user role, giving them access to the medical report form for the clinic/borehole/region they are assigned to. [App/dhis2/metadata/org_units.json](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/metadata/org_units.json) includes the organisation units. These are the regional levels going from Zimbabwe as a whole all the way down to neighborhoods in Harare. 
 - **Dataset Pipeline:** The dataset generation and output pipeline is defined using Python files. [App/dhis2/etl/reports.py](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/etl/reports.py) contains a fetch_report_events() function which pulls events (i.e. medical reports) from the DHIS2 API. report_event_to_row() converts the data for each event to a row, deriving the station name from the organisation unit code, and setting each boolean symptom checkbox to a 0 or 1. [App/dhis2/etl/simulate.py](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/etl/simulate.py) renders synthetic data four our sensor array and rainfall. [App/dhis2/etl/build.py](https://github.com/tristanjfmartin/GM2_Aqua_Solutions/blob/main/App/dhis2/etl/build.py) puts together the .csv medical report concatenation, one for each row. It also sets up the water quality measurement dataset, flagging each as safe or unsafe. 
